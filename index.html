@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mario & Luigi Encanadores - Serviços profissionais">
+    <title>Mario & Luigi Encanadores | Serviços Hidráulicos</title>
+    
+    <style>
+        :root {
+            --cor-primaria: #C51111;
+            --cor-primaria-dark: #8B0000;
+            --cor-secundaria: #00B050;
+            --cor-fundo: #0a0c10;
+            --cor-fundo-light: #1a1f2e;
+            --cor-texto: #ffffff;
+            --cor-texto-light: #e0e0e0;
+            --cor-border: #2a2f3e;
+            --transicao: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --sombra-md: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --sombra-lg: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 12, 16, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--cor-border);
+            padding: 1rem 0;
+        }
+
+        .header__content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo__image {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo__text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--cor-primaria);
+            letter-spacing: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav__link {
+            color: var(--cor-texto);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            transition: color var(--transicao);
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--cor-primaria);
+            transition: width var(--transicao);
+        }
+
+        .nav__link:hover::after {
+            width: 100%;
+        }
+
+        .nav__link:hover {
+            color: var(--cor-primaria);
+        }
+
+        .header__actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all var(--transicao);
+            outline: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn--primary {
+            background-color: var(--cor-primaria);
+            color: white;
+        }
+
+        .btn--primary:hover {
+            background-color: var(--cor-primaria-dark);
+            box-shadow: 0 5px 20px rgba(197, 17, 17, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn--secondary {
+            background-color: var(--cor-secundaria);
+            color: #000;
+        }
+
+        .btn--secondary:hover {
+            background-color: #08a840;
+            transform: translateY(-2px);
+        }
+
+        .btn--large {
+            padding: 16px 40px;
+            font-size: 16px;
+        }
+
+        .btn--block {
+            width: 100%;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            margin-top: 70px;
+        }
+
+        .hero__video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero__overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 12, 16, 0.95) 0%,
+                rgba(10, 12, 16, 0.7) 50%,
+                rgba(10, 12, 16, 0.95) 100%
+            );
+            z-index: 2;
+        }
+
+        .hero__container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            z-index: 3;
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .hero__content {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero__logo {
+            height: 120px;
+            width: auto;
+            margin-bottom: 2rem;
+        }
+
+        .hero__title {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .hero__subtitle {
+            font-size: 24px;
+            color: var(--cor-primaria);
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .hero__description {
+            font-size: 16px;
+            color: var(--cor-texto-light);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .hero__image {
+            position: relative;
+        }
+
+        .hero__character {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* ===== SERVIÇOS ===== */
+        .servicos {
+            padding: 4rem 0;
+            background-color: var(--cor-fundo-light);
+        }
+
+        .section__title {
+            font-size: 48px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .servicos__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .servico-card {
+            background: linear-gradient(135deg, var(--cor-fundo) 0%, var(--cor-fundo-light) 100%);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--cor-border);
+            text-align: center;
+            transition: all var(--transicao);
+            cursor: pointer;
+        }
+
+        .servico-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-lg);
+            border-color: var(--cor-primaria);
+        }
+
+        .servico-card__icon {
+            font-size: 48px;
+            margin-bottom: 2rem;
+        }
+
+        .servico-card__title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--cor-primaria);
+        }
+
+        .servico-card__description {
+            color: var(--cor-texto-light);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transicao), visibility var(--transicao);
+        }
+
+        .modal.modal--active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal__backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal__content {
+            position: relative;
+            z-index: 1;
+            background: var(--cor-fundo-light);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 3rem;
+            box-shadow: var(--sombra-lg);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--cor-border);
+            padding-bottom: 2rem;
+        }
+
+        .modal__title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .modal__close {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--cor-texto-light);
+            cursor: pointer;
+            transition: color var(--transicao);
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal__close:hover {
+            color: var(--cor-primaria);
+        }
+
+        /* ===== FORMULÁRIO ===== */
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .form__group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form__label {
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form__input {
+            padding: 12px 16px;
+            background-color: var(--cor-fundo);
+            border: 2px solid var(--cor-border);
+            border-radius: 8px;
+            color: var(--cor-texto);
+            font-size: 15px;
+            transition: all var(--transicao);
+            font-family: inherit;
+        }
+
+        .form__input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form__input:focus {
+            outline: none;
+            border-color: var(--cor-primaria);
+            box-shadow: 0 0 0 3px rgba(197, 17, 17, 0.1);
+        }
+
+        .form__input.form__input--error {
+            border-color: #ff4444;
+        }
+
+        .form__textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form__error {
+            font-size: 12px;
+            color: #ff4444;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form__error.form__error--show {
+            display: block;
+        }
+
+        /* ===== WHATSAPP ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--cor-secundaria);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            transition: all var(--transicao);
+            box-shadow: var(--sombra-md);
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.15) translateY(-5px);
+            box-shadow: var(--sombra-lg);
+        }
+
+        .whatsapp-btn img {
+            width: 35px;
+            height: 35px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--cor-fundo);
+            border-top: 1px solid var(--cor-border);
+            padding: 4rem 0;
+        }
+
+        .footer__content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer__section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer__title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--cor-primaria);
+        }
+
+        .footer__text {
+            font-size: 14px;
+            color: var(--cor-texto-light);
+            line-height: 1.8;
+        }
+
+        .footer__link {
+            color: var(--cor-primaria);
+            text-decoration: none;
+            transition: color var(--transicao);
+        }
+
+        .footer__link:hover {
+            color: var(--cor-primaria-dark);
+        }
+
+        .footer__divider {
+            height: 1px;
+            background-color: var(--cor-border);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer__bottom {
+            text-align: center;
+            font-size: 13px;
+            color: var(--cor-texto-light);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .hero__container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero__title {
+                font-size: 36px;
+            }
+
+            .hero__subtitle {
+                font-size: 18px;
+            }
+
+            .hero__actions {
+                flex-direction: column;
+            }
+
+            .section__title {
+                font-size: 36px;
+            }
+
+            .whatsapp-btn {
+                width: 55px;
+                height: 55px;
+            }
+
+            .whatsapp-btn img {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header__actions {
+                display: none;
+            }
+
+            .hero {
+                margin-top: 60px;
+            }
+
+            .hero__title {
+                font-size: 28px;
+            }
+
+            .hero__description {
+                font-size: 14px;
+            }
+
+            .section__title {
+                font-size: 28px;
+            }
+
+            .servicos__grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal__content {
+                padding: 2rem;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header__content">
+            <a href="#" class="logo">
+                <img src="./img/logo-header.png" alt="Logo" class="logo__image">
+                <span class="logo__text">M&L</span>
+            </a>
+            
+            <nav class="nav">
+                <a href="#home" class="nav__link">Home</a>
+                <a href="#servicos" class="nav__link">Serviços</a>
+                <a href="#contato" class="nav__link" onclick="openModal(event)">Contato</a>
+            </nav>
+
+            <div class="header__actions">
+                <button class="btn btn--primary" onclick="openModal(event)">Contato</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <video class="hero__video" autoplay muted loop playsinline>
+            <source src="./img/video.mp4" type="video/mp4">
+        </video>
+        <div class="hero__overlay"></div>
+        
+        <div class="hero__container">
+            <div class="hero__content">
+                <img src="./img/logo.png" alt="Logo" class="hero__logo">
+                
+                <h1 class="hero__title">Encanadores Mario & Luigi</h1>
+                
+                <p class="hero__subtitle">Resolvendo seus problemas hidráulicos com estilo</p>
+                
+                <p class="hero__description">
+                    Você já se encontrou em uma situação de emergência com encanamento? Vazamentos inesperados, canos entupidos ou torneiras que não param de pingar? Não se preocupe, porque estamos aqui para salvar o dia!
+                </p>
+
+                <div class="hero__actions">
+                    <button class="btn btn--primary btn--large" onclick="openModal(event)">
+                        Entre em Contato
+                    </button>
+                    <a href="https://wa.me/5553986943498?text=Olá,%20quero%20ajuda%20dos%20irmãos%20Mario!" 
+                       target="_blank" class="btn btn--secondary btn--large">
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero__image">
+                <img src="./img/mario.png" alt="Mario e Luigi" class="hero__character">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="servicos" id="servicos">
+        <h2 class="section__title">Nossos Serviços</h2>
+        
+        <div class="servicos__grid">
+            <article class="servico-card">
+                <div class="servico-card__icon">🔧</div>
+                <h3 class="servico-card__title">Reparos Hidráulicos</h3>
+                <p class="servico-card__description">Consertamos vazamentos, canos danificados e sistemas com eficiência</p>
+            </article>
+
+            <article class="servico-card">
+                <div class="servico-card__icon">🚰</div>
+                <h3 class="servico-card__title">Desobstrução</h3>
+                <p class="servico-card__description">Removemos entupimentos em ralos, canos e tubulações</p>
+            </article>
+
+            <article class="servico-card">
+                <div class="servico-card__icon">💧</div>
+                <h3 class="servico-card__title">Manutenção Preventiva</h3>
+                <p class="servico-card__description">Evitamos problemas futuros com inspeção periódica</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div class="modal" id="contactModal">
+        <div class="modal__backdrop" onclick="closeModal()"></div>
+        
+        <div class="modal__content">
+            <div class="modal__header">
+                <h2 class="modal__title">Solicite seu Orçamento</h2>
+                <button class="modal__close" onclick="closeModal()">✕</button>
+            </div>
+
+            <form class="form" id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form__group">
+                    <label for="nome" class="form__label">Nome</label>
+                    <input type="text" id="nome" name="nome" class="form__input" placeholder="Seu nome" required minlength="3">
+                    <span class="form__error" data-field="nome"></span>
+                </div>
+
+                <div class="form__group">
+                    <label for="telefone" class="form__label">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" class="form__input" placeholder="(11) 99999-9999" required>
+                    <span class="form__error" data-field="telefone"></span>
+                </div>
+
+                <div class="form__group">
+                    <label for="email" class="form__label">Email</label>
+                    <input type="email" id="email" name="email" class="form__input" placeholder="seu@email.com" required>
+                    <span class="form__error" data-field="email"></span>
+                </div>
+
+                <div class="form__group">
+                    <label for="mensagem" class="form__label">Descrição do Problema</label>
+                    <textarea id="mensagem" name="mensagem" class="form__input form__textarea" placeholder="Descreva o problema..." required minlength="10"></textarea>
+                    <span class="form__error" data-field="mensagem"></span>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--block btn--large" id="submitBtn">
+                    Solicitar Orçamento
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/5553986943498?text=Olá,%20quero%20ajuda%20dos%20irmãos%20Mario!" 
+       target="_blank" class="whatsapp-btn">
+        <img src="./img/whatsapp.png" alt="WhatsApp">
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__content">
+            <div class="footer__section">
+                <h4 class="footer__title">Mario & Luigi</h4>
+                <p class="footer__text">Sua solução em serviços hidráulicos profissionais</p>
+            </div>
+
+            <div class="footer__section">
+                <h4 class="footer__title">Contato</h4>
+                <p class="footer__text">
+                    <a href="tel:+5553986943498" class="footer__link">(55) 3986-9434</a><br>
+                    <a href="mailto:contato@marioelui.com" class="footer__link">contato@marioelui.com</a>
+                </p>
+            </div>
+
+            <div class="footer__section">
+                <h4 class="footer__title">Disponibilidade</h4>
+                <p class="footer__text">
+                    Seg-Sex: 8h - 18h<br>
+                    Sábado: 8h - 13h<br>
+                    Emergências 24h
+                </p>
+            </div>
+        </div>
+
+        <div class="footer__divider"></div>
+
+        <div class="footer__bottom">
+            <p>&copy; 2024 Mario & Luigi. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('contactModal');
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const inputs = form.querySelectorAll('input, textarea');
+
+        function openModal(e) {
+            if (e) e.preventDefault();
+            modal.classList.add('modal--active');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.getElementById('nome').focus(), 100);
+        }
+
+        function closeModal() {
+            modal.classList.remove('modal--active');
+            document.body.style.overflow = 'auto';
+            form.reset();
+            inputs.forEach(input => {
+                input.classList.remove('form__input--error');
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('modal--active')) {
+                closeModal();
+            }
+        });
+
+        const validationRules = {
+            nome: (v) => v.length >= 3,
+            telefone: (v) => /^[\d\s\-\+\(\)]{10,}$/.test(v),
+            email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+            mensagem: (v) => v.length >= 10
+        };
+
+        function validateField(field) {
+            const value = field.value.trim();
+            const rule = validationRules[field.name];
+            const errorEl = document.querySelector(`[data-field="${field.name}"]`);
+
+            if (!rule) return true;
+
+            const isValid = rule(value);
+            if (!isValid) {
+                field.classList.add('form__input--error');
+                errorEl.textContent = 'Campo inválido';
+                errorEl.classList.add('form__error--show');
+            } else {
+                field.classList.remove('form__input--error');
+                errorEl.textContent = '';
+                errorEl.classList.remove('form__error--show');
+            }
+
+            updateSubmitBtn();
+            return isValid;
+        }
+
+        function updateSubmitBtn() {
+            const isValid = Array.from(inputs).every(input => {
+                const rule = validationRules[input.name];
+                return !rule || rule(input.value.trim());
+            });
+            submitBtn.disabled = !isValid;
+        }
+
+        inputs.forEach((input) => {
+            input.addEventListener('blur', () => validateField(input));
+            input.addEventListener('input', () => validateField(input));
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            let isValid = true;
+            inputs.forEach(input => {
+                if (!validateField(input)) isValid = false;
+            });
+
+            if (!isValid) return;
+
+            submitBtn.disabled = true;
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Enviando...';
+
+            try {
+                await new Promise(resolve => setTimeout(resolve, 1500));
+
+                submitBtn.textContent = '✓ Enviado com sucesso!';
+                submitBtn.style.backgroundColor = 'var(--cor-secundaria)';
+
+                setTimeout(() => {
+                    closeModal();
+                    submitBtn.textContent = originalText;
+                    submitBtn.style.backgroundColor = '';
+                    submitBtn.disabled = false;
+                }, 2000);
+            } catch (error) {
+                submitBtn.textContent = 'Erro ao enviar';
+                submitBtn.disabled = false;
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                }, 3000);
+            }
+        });
+
+        updateSubmitBtn();
+    </script>
+</body>
+
+</html>
